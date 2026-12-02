@@ -1,6 +1,6 @@
 class mem_seq_item extends uvm_sequence_item;
   // register to factory 
-  `uvm_component_utils(mem_seq_item) //factoryregistration
+  `uvm_object_utils(mem_seq_item) //factoryregistration
   
     
   //input and outpout port signals
