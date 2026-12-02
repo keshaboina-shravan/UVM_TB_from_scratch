@@ -18,12 +18,17 @@ class mem_monitor extends uvm_monitor;
   function void build_phase(uvm_phase phase);
     super.build_phase(phase); 
         mon_ap = new("mon_ap", this);
- uvm_config_db#(virtual mem_intf)::get(
-      this ,    // for where it is getting
-       "",      // form whom we are getting "*" means for all 
-       "vif",     // feild name or  pass key 
-        intf      // value or the thing which we are getting
-     );
+    if(uvm_config_db#(virtual mem_intf)::get(this, "", "vif", intf))
+      `uvm_info("MON","inside build phase Got Intf from Config db",UVM_NONE)
+    else
+      `uvm_error("MON","inside build phase FAILED TO Got Intf from Config db")
+
+//  uvm_config_db#(virtual mem_intf)::get(
+//       this ,    // for where it is getting
+//        "",      // form whom we are getting "*" means for all 
+//        "vif",     // feild name or  pass key 
+//         intf      // value or the thing which we are getting
+//      );
 
   endfunction
   
