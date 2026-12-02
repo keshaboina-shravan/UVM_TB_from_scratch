@@ -10,7 +10,8 @@ class mem_test extends uvm_test;
   endfunction
   
   mem_env env;
-  
+  mem_sequence seq;
+
   
   // phases    
   ///////////////////// Build phase /////////////////////
@@ -19,7 +20,8 @@ class mem_test extends uvm_test;
   
    /////// creating the object using factory method 
     env = mem_env::type_id::create("env",this);  
-    
+    seq = mem_sequence::type_id::create("seq");  
+
   endfunction
   
 //////////////////////// end of elboration phase /////////////////
@@ -27,6 +29,12 @@ class mem_test extends uvm_test;
   function void end_of_elaboration;
     print();
   endfunction
-
+////////////////////////////// run phase //////////////
+  task run_phase(uvn_phase  phase );
+    
+  // sequence start wiil call the body method of sequence class
+    seq.start(env.agt.seqr);
+    
+  endtask
   
 endclass
