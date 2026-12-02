@@ -1,4 +1,5 @@
-
+`include "mem_agent.sv"
+`include "mem_scoreboard.sv"
 
 class mem_env extends uvm_env;
   // register to factory 
@@ -27,7 +28,7 @@ class mem_env extends uvm_env;
   endfunction
   
    //////////////////////////////////connect phase//////////////////////
-  virtual function void connect_phase (uvm_phase phase);
+  function void connect_phase (uvm_phase phase);
     //super.connect_phase(phase);
      
     agt.mon.mon_ap.connect(scb.scb_aip);
