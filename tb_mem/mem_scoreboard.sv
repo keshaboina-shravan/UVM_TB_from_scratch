@@ -19,12 +19,11 @@ class mem_scoreboard extends uvm_scoreboard;
 
   endfunction
 
-  
+  function void write (mem_seq_item pkt);
+      
+  endfunction
 
   
-  
 
-
-  
   
 endclass
