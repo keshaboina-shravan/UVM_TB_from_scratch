@@ -106,3 +106,38 @@ CPU Time:      0.580 seconds;       Data structure size:   0.2Mb
 Wed Dec  2 03:40:12 2026
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////          I COMPLETED THE BUILD PHASE AND CONNECT PHASE OF MY UVM TESTBENCH                       ///////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ now i added end of elobration phase where i can print my uvm topology with the function and [print ] method 
+
+
+
+ UVM_INFO @ 0: reporter [RNTST] Running test mem_test...
+UVM_INFO mem_driver.sv(19) @ 0: uvm_test_top.env.agt.drv [DRV] inside build phase Got Intf from Config db
+UVM_INFO mem_monitor.sv(22) @ 0: uvm_test_top.env.agt.mon [MON] inside build phase Got Intf from Config db
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               mem_test                -     @341 
+  env                      mem_env                 -     @354 
+    agt                    mem_agent               -     @363 
+      drv                  mem_driver              -     @382 
+        rsp_port           uvm_analysis_port       -     @401 
+        seq_item_port      uvm_seq_item_pull_port  -     @391 
+      mon                  mem_monitor             -     @411 
+        mon_ap             uvm_analysis_port       -     @560 
+      seqr                 mem_sequencer           -     @420 
+        rsp_export         uvm_analysis_export     -     @429 
+        seq_item_export    uvm_seq_item_pull_imp   -     @547 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    scb                    mem_scoreboard          -     @372 
+      scb_aip              uvm_analysis_imp        -     @578 
+--------------------------------------------------------------
+UVM_INFO /apps/vcsmx/vcs/X-2025.06-SP1//etc/uvm-1.2/src/base/uvm_report_server.svh(904) @ 0: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+///////////////////////
+////////////////////////////////
+/////////////////////////////////////////
+////////////////////////////////////////////
+/////////////////////////////////////////

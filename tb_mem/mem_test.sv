@@ -22,7 +22,7 @@ class mem_test extends uvm_test;
     
   endfunction
   
-//////////////////////// end of eloboration phase /////////////////
+//////////////////////// end of elboration phase /////////////////
   
   function void end_of_elaboration;
     print();
