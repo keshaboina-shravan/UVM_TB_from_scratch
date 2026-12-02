@@ -1,9 +1,7 @@
-
-
+`include "mem_env.sv"
 class mem_test extends uvm_test;
   // register to factory 
-  `uvm_component_utils(mem_test) //factoryregistration
-  
+  `uvm_component_utils(mem_test) //factoryregistratio
   
     
 // standard  construcetor 
@@ -12,18 +10,17 @@ class mem_test extends uvm_test;
   endfunction
   
   mem_env env;
+  
+  
   // phases    
   ///////////////////// Build phase /////////////////////
-  function build_phase(uvm_phase phase);
+  function void build_phase(uvm_phase phase);
     super.build_phase(phase);
   
    /////// creating the object using factory method 
     env = mem_env::type_id::create("env",this);  
     
   endfunction
-  
-  
-  
   
   
 endclass
