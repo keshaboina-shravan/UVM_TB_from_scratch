@@ -27,8 +27,19 @@ else
 //////////////////////////////////////////////////////////////////////////////////////////////
 ///////////// run phase of drv is started /////////////////////////
 ////////////////////////////// run phase //////////////
-  task run_phase(uvn_phase  phase );
+     task run_phase(uvm_phase  phase );
+    mem_seq_item  seq_item;
+    forever begin 
+      seq_item_port.get_next_item(seq_item);
+      // unpack the tx signals and send to intf
+      //drive intf signals  
+      seq_item_port.item_done();
+    end 
     
+    
+  endtask
+  
+  
  
     
   endtask

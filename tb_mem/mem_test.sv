@@ -30,7 +30,7 @@ class mem_test extends uvm_test;
     print();
   endfunction
 ////////////////////////////// run phase //////////////
-  task run_phase(uvn_phase  phase );
+  task run_phase(uvm_phase  phase );
   // sequence start wiil call the body method of sequence class
     seq.start(env.agt.seqr);
     
