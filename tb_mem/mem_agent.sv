@@ -1,4 +1,7 @@
-
+`include "mem_seq_item.sv"
+`include "mem_driver.sv"
+`include "mem_sequencer.sv"
+`include "mem_monitor.sv"
 
 class mem_agent extends uvm_agent;
   // register to factory 
@@ -26,10 +29,10 @@ class mem_agent extends uvm_agent;
     mon = mem_monitor::type_id::create("mon",this);  
     seqr = mem_sequencer::type_id::create("seqr",this);  
 
-
+  endfunction
 
     //////////////////////////////////connect phase//////////////////////
-  virtual function void connect_phase (uvm_phase phase);
+   function void connect_phase (uvm_phase phase);
     //super.connect_phase(phase);
      
     drv.seq_item_port.connect(seqr.seq_item_export);
@@ -37,13 +40,6 @@ class mem_agent extends uvm_agent;
   endfunction
 
 
-  endfunction
-  
-  
-  
-  
-  
-  
   
   
 endclass
