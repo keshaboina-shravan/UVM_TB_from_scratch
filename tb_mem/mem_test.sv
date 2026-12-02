@@ -31,7 +31,6 @@ class mem_test extends uvm_test;
   endfunction
 ////////////////////////////// run phase //////////////
   task run_phase(uvn_phase  phase );
-    
   // sequence start wiil call the body method of sequence class
     seq.start(env.agt.seqr);
     
