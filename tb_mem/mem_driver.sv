@@ -24,7 +24,14 @@ else
 //        "",      // form whom we are getting "*" means for all 
 //        "vif",     // feild name or  pass key 
 //       intf  ))    // value or the thing which we are getting 
-
+//////////////////////////////////////////////////////////////////////////////////////////////
+///////////// run phase of drv is started /////////////////////////
+////////////////////////////// run phase //////////////
+  task run_phase(uvn_phase  phase );
+    
+ 
+    
+  endtask
         
     
 
