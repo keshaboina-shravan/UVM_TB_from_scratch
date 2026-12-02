@@ -1,59 +1,37 @@
-// this is tb _top
-// started writing uvm test bench 
-////////////////////////////////////
-// need to include uvm machro 
-`include "interface.sv"
-`include "package.sv"
+// Code your testbench here
+// or browse Examples
+// Code your testbench here
+// or browse Examples
+`include "uvm_macros.svh"
+ import uvm_pkg::*;
 
-module tb ;
+`include "interface.sv"
+`include "mem_test.sv"
+module tb;
   
-  // declere clk and rest 
   bit clk;
   bit reset;
+  // instantiate interface, DUT
+  mem_intf intf(clk, reset);
   
-  // insaantiate interface ,dut ,test 
-
-  // interface 
+  memory DUT(.clk(intf.clk), .reset(intf.reset), .addr(intf.addr), .wr_en(intf.wr_en),
+             .rd_en(intf.rd_en), .wdata(intf.wdata), .rdata(intf.rdata));
   
-  mem_intf intf(clk,reset);
-  
-  // dut 
-  memory DUT(
-    .clk(intf.ck),
-    .reset(intf.reset),
-    .addr(intf.addr),
-    .wdata(intf.wdata),
-    .rdata(intf.rdata),
-    .wr_en(intf.wr_en),
-    .rd_en(intf.rd_en)
-  );
-  
-  
-  
-  // geterente the clock 
-  initial  clk =1'b1;
+  // generate the clock
+  initial clk = 1'b1;
   always #5 clk = ~clk;
-  //reset
-    initial begin
-    reset =1;
-        #10 
+   
+  initial begin 
+    reset = 1;
+    #10;
     reset =0;
-    end  
+  end
+
+  initial begin
+    uvm_config_db #(virtual mem_intf)::set(uvm_root::get(), "*", "vif", intf);
+    //calling the test to start : this leads to excecution of phases
+    run_test("mem_test");
+  end
+  // dumpfile
     
-     ///
-     initial begin 
- // settiong uvm conifg db 
-    uvm_config_db#(virtual mem_intf)::set(
-      uvm_root::get(),    // for where it is setting
-       "*",      // form whom we are setting "*" means for all 
-       "vif",     // feild name or  pass key 
-        intf      // value or the thing which we are setting
-     );
-
-// trigger the test
-
-run_test = ("");
-      end 
-     // dump file 
-
-endmodule 
+endmodule

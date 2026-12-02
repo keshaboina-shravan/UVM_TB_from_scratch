@@ -22,12 +22,10 @@ class mem_driver extends uvm_driver;
         intf      // value or the thing which we are getting
      );
 //////////////////////////////////connect phase//////////////////////
-  virtual function void connect_phase (uvm_phase phase);
+ // virtual function void connect_phase (uvm_phase phase);
     //super.connect_phase(phase);
-     
-    drv.seq_item_port.connect(seqr.seq_item_export);
   
-  endfunction
+  //endfunction
 
 
   endfunction
