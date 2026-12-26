@@ -1,4 +1,4 @@
-class mem_driver extends uvm_driver;
+class mem_driver extends uvm_driver#(mem_seq_item);
   // register to factory 
   `uvm_component_utils(mem_driver) //factoryregistration
   
@@ -24,10 +24,12 @@ else
 //        "",      // form whom we are getting "*" means for all 
 //        "vif",     // feild name or  pass key 
 //       intf  ))    // value or the thing which we are getting 
-//////////////////////////////////////////////////////////////////////////////////////////////
-///////////// run phase of drv is started /////////////////////////
-////////////////////////////// run phase //////////////
-     task run_phase(uvm_phase  phase );
+
+  endfunction
+  
+  
+  ////////////////////////////// run phase //////////////
+  task run_phase(uvm_phase  phase );
     mem_seq_item  seq_item;
     forever begin 
       seq_item_port.get_next_item(seq_item);
@@ -38,16 +40,6 @@ else
     
     
   endtask
-  
-  
- 
-    
-  endtask
-        
-    
-
-  endfunction
-  
   
   
 endclass

@@ -1,4 +1,5 @@
 `include "mem_env.sv"
+
 class mem_test extends uvm_test;
   // register to factory 
   `uvm_component_utils(mem_test) //factoryregistratio
@@ -11,7 +12,6 @@ class mem_test extends uvm_test;
   
   mem_env env;
   mem_sequence seq;
-
   
   // phases    
   ///////////////////// Build phase /////////////////////
@@ -23,14 +23,15 @@ class mem_test extends uvm_test;
     seq = mem_sequence::type_id::create("seq");  
 
   endfunction
-  
-//////////////////////// end of elboration phase /////////////////
+   
+  ///////////////////////// end of elobration phase //////////
   
   function void end_of_elaboration;
     print();
   endfunction
 ////////////////////////////// run phase //////////////
-  task run_phase(uvm_phase  phase );
+  task run_phase(uvm_phase phase );
+    
   // sequence start wiil call the body method of sequence class
     seq.start(env.agt.seqr);
     

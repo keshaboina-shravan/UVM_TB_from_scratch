@@ -1,4 +1,5 @@
 `include "mem_seq_item.sv"
+`include "mem_sequence.sv"
 `include "mem_driver.sv"
 `include "mem_sequencer.sv"
 `include "mem_monitor.sv"
@@ -32,14 +33,12 @@ class mem_agent extends uvm_agent;
   endfunction
 
     //////////////////////////////////connect phase//////////////////////
-   function void connect_phase (uvm_phase phase);
+ virtual function void connect_phase (uvm_phase phase);
     //super.connect_phase(phase);
      
     drv.seq_item_port.connect(seqr.seq_item_export);
   
   endfunction
 
-
-  
   
 endclass
