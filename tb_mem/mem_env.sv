@@ -33,5 +33,10 @@ class mem_env extends uvm_env;
      
     agt.mon.mon_ap.connect(scb.scb_aip);
   
-  endfunction 
+  endfunction
+
+  
+  
+  
+  
 endclass
